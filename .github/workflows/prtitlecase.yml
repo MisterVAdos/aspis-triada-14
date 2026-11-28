@@ -3,8 +3,12 @@ on:
   pull_request_target:
     types: [opened, edited, synchronize]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 env:
-  GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
+  GITHUB_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
   PR_NUMBER: ${{ github.event.pull_request.number }}
 
 jobs:
@@ -14,7 +18,7 @@ jobs:
       - name: Checkout Master
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.BOT_TOKEN }}
+          token: ${{ secrets.BOT_TOKEN || github.token }}
 
       - name: Setup Node
         uses: actions/setup-node@v5
